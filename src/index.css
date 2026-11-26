@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Manrope", "Geist Variable", system-ui, sans-serif;
+  --font-sans: "Manrope", "Geist Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-white: var(--brand-white);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-pink-deep: var(--brand-pink-deep);
+  --color-brand-ocean: var(--brand-ocean);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Семантические дизайн-токены витрины Specils */
+:root {
+  color-scheme: dark;
+
+  /* Фирменная палитра Specils */
+  --brand-sky: #0593c6;
+  --brand-white: #fcffff;
+  --brand-pink: #db3996;
+  --brand-pink-deep: #be267e;
+  --brand-ocean: #02304b;
+
+  /* Кривые ускорения по принципам Emil Design Engineering */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Маппинг на переменные shadcn/ui с проверкой контраста WCAG AA */
+  --background: #0593c6;
+  --foreground: #fcffff;
+  --card: rgba(252, 255, 255, 0.1);
+  --card-foreground: #fcffff;
+  --popover: rgba(3, 46, 73, 0.9);
+  --popover-foreground: #fcffff;
+  --primary: #db3996;
+  --primary-foreground: #fcffff;
+  --secondary: rgba(2, 48, 75, 0.45);
+  --secondary-foreground: #fcffff;
+  --muted: rgba(2, 48, 75, 0.4);
+  --muted-foreground: rgba(252, 255, 255, 0.84);
+  --accent: rgba(252, 255, 255, 0.16);
+  --accent-foreground: #fcffff;
+  --destructive: #ff5c7c;
+  --border: rgba(252, 255, 255, 0.22);
+  --input: rgba(252, 255, 255, 0.22);
+  --ring: #fcffff;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--brand-sky);
+    color: var(--brand-white);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: rgba(219, 57, 150, 0.24);
+  }
+
+  /* Подавляем rubber-band только на точных указателях (мышь/трекпад), сохраняя pull-to-refresh на touch */
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--brand-sky);
+    color: var(--brand-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  button,
+  a,
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  /* Чёткое кольцо фокуса с высоким контрастом для клавиатурной навигации */
+  :where(a, button, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
+    outline: 2px solid var(--brand-white);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Плавное движение фоновых сфер на GPU-слое (только transform/opacity).
+ * Анимация включается строго при prefers-reduced-motion: no-preference
+ * и останавливается кнопкой «Пауза фона» через data-bg-paused="true".
+ */
+@keyframes specils-orb-float-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7vw, 5vh, 0) scale(1.08);
+  }
+}
+
+@keyframes specils-orb-float-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8vw, -6vh, 0) scale(1.12);
+  }
+}
+
+@keyframes specils-orb-float-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5vw, -7vh, 0) scale(0.94);
+  }
+}
+
+.specils-orb-1,
+.specils-orb-2,
+.specils-orb-3 {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .specils-orb-1 {
+    animation: specils-orb-float-1 18s var(--ease-in-out) infinite;
+  }
+
+  .specils-orb-2 {
+    animation: specils-orb-float-2 23s var(--ease-in-out) infinite;
+  }
+
+  .specils-orb-3 {
+    animation: specils-orb-float-3 26s var(--ease-in-out) infinite;
+  }
+
+  [data-bg-paused="true"] .specils-orb-1,
+  [data-bg-paused="true"] .specils-orb-2,
+  [data-bg-paused="true"] .specils-orb-3 {
+    animation-play-state: paused;
+  }
+}
+
+/* Интерактивные hover-подъёмы только для устройств с точным указателем */
+@media (hover: hover) and (pointer: fine) {
+  .specils-hover-lift {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out);
+  }
+
+  .specils-hover-lift:hover {
+    border-color: rgba(252, 255, 255, 0.38);
+  }
+}
+
+/* Поддержка режима высокой контрастности Windows (Forced Colors Mode) */
+@media (forced-colors: active) {
+  [data-slot="dialog-content"],
+  [data-slot="tabs-list"],
+  [data-slot="badge"],
+  [data-slot="button"] {
+    border: 1px solid CanvasText;
+  }
+
+  :where(a, button, [role="tab"]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
